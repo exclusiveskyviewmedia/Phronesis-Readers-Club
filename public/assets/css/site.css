@@ -24,3 +24,7 @@ body{margin:0; background:#000;}
 .prc-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(var(--x,7px)) rotate(45deg)}
 .prc-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .prc-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(calc(var(--x,7px) * -1)) rotate(-45deg)}
+
+/* club logo in the header */
+html body .prc-nav .prc-logo img{display:block;width:auto;height:72px;background:rgba(11,11,12,.88);padding:6px 10px;border-radius:10px;box-sizing:content-box}
+@media(max-width:900px){html body .prc-nav .prc-logo img{height:60px}}
