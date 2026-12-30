@@ -61,6 +61,24 @@ Prefer the command line? From the project folder run:
 npx wrangler pages deploy public --project-name phronesis-readers-club
 ```
 
+## Blog
+
+The blog pages are generated, then committed, so Cloudflare still needs no build step.
+
+```
+content/blog/articles.json     All article text and publishing details (edit here)
+content/blog/PUBLISHING-LOG.md Word counts, status and missing images (rewritten on each build)
+content/blog/archive/          Copies of the pages that were replaced on 30 December 2026
+scripts/build-blog.py          Builds public/blog.html and public/blog/*.html
+public/assets/css/blog.css     Blog styling
+```
+
+After you change `articles.json`, run `python3 scripts/build-blog.py`, then commit the changed files.
+
+- **Held articles.** Articles 22 and 38 have `"hold": true`. They are not built, not in the sitemap and nothing links to them. When Daniel approves one, set `"hold": false` and rebuild. The links from the other articles appear on their own.
+- **Featured images.** Save the photo as `public/assets/img/blog/<slug>.jpg` (or `.webp` or `.png`) and rebuild. The image shows on the article and is added to its structured data.
+- **Internal links.** Each article's "Link to" list from the publishing pack is stored in `articles.json`. Where the link wording already sits in the text, it is linked there. Otherwise the link appears in a "Keep reading" block at the end.
+
 ## Things to know
 
 **Forms.** Both forms (Become a Member and Contact) post to Formspree (`xkjwekbb`) and send the person to the WhatsApp community link after they submit. To change either one, search for `formspree.io` and `chat.whatsapp.com` in the HTML files.
