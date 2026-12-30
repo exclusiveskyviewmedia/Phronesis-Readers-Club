@@ -26,5 +26,9 @@ body{margin:0; background:#000;}
 .prc-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(calc(var(--x,7px) * -1)) rotate(-45deg)}
 
 /* club logo in the header */
-html body .prc-nav .prc-logo img{display:block;width:auto;height:72px;background:rgba(11,11,12,.88);padding:6px 10px;border-radius:10px;box-sizing:content-box}
+html body .prc-nav .prc-logo img{display:block;width:auto;height:72px;background:none;padding:0;border-radius:0}
 @media(max-width:900px){html body .prc-nav .prc-logo img{height:60px}}
+
+/* Logo sits on the left edge of the header; the Join button on the right edge */
+html body :is(#prc-home,#prc-about,#prc-events,#prc-hangouts,#prc-join,#prc-contact) .prc-nav-inner{max-width:none;padding:0 28px 0 14px;}
+@media(max-width:900px){html body :is(#prc-home,#prc-about,#prc-events,#prc-hangouts,#prc-join,#prc-contact) .prc-nav-inner{padding:0 16px 0 8px;}}
